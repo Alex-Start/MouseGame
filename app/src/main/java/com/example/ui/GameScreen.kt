@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -44,8 +45,10 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.model.LaserMode
@@ -66,6 +69,8 @@ fun GameScreen(
     val verticalScrollState = rememberScrollState()
     var hasRecordedHistory by remember { mutableStateOf(false) }
     var renamingPlayer by remember { mutableStateOf<PlayerUiState?>(null) }
+    var showHelpDialog by remember { mutableStateOf(false) }
+    var showAboutDialog by remember { mutableStateOf(false) }
     var parentLayoutCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
     var firstRowTopPx by remember { mutableFloatStateOf(0f) }
     var cat1CenterXPx by remember { mutableFloatStateOf(0f) }
@@ -77,6 +82,14 @@ fun GameScreen(
         if (!uiState.isGameOver) {
             hasRecordedHistory = false
         }
+    }
+
+    if (showHelpDialog) {
+        HelpDialog(onDismiss = { showHelpDialog = false })
+    }
+
+    if (showAboutDialog) {
+        AboutDialog(onDismiss = { showAboutDialog = false })
     }
 
     if (renamingPlayer != null) {
@@ -106,13 +119,16 @@ fun GameScreen(
             title = {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(
-                        text = "Mouse Game Scoreboard",
+                        text = "Mouse Game",
                         color = Color.White,
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
                     )
                     Badge(
                         containerColor = Color(0xFF2E2E42),
@@ -131,6 +147,26 @@ fun GameScreen(
                 }
             },
             actions = {
+                IconButton(
+                    onClick = { showHelpDialog = true },
+                    modifier = Modifier.testTag("game_help_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.HelpOutline,
+                        contentDescription = stringResource(R.string.action_help),
+                        tint = Color(0xFF4FC3F7)
+                    )
+                }
+                IconButton(
+                    onClick = { showAboutDialog = true },
+                    modifier = Modifier.testTag("game_about_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Info,
+                        contentDescription = stringResource(R.string.action_about),
+                        tint = Color(0xFFFFD700)
+                    )
+                }
                 IconButton(
                     onClick = onToggleMute,
                     modifier = Modifier.testTag("mute_toggle_button")

@@ -1,3 +1,34 @@
 <resources>
     <string name="app_name">Mouse Game</string>
+
+    <!-- Menu & Top Bar Actions -->
+    <string name="action_help">Help</string>
+    <string name="action_about">About</string>
+    <string name="action_close">Close</string>
+    <string name="action_got_it">Got It!</string>
+
+    <!-- About Dialog -->
+    <string name="about_title">About Mouse Game</string>
+    <string name="about_subtitle">Cat &amp; Mouse Track Racing</string>
+    <string name="about_creator_role">Game Idea &amp; Concept</string>
+    <string name="about_creator_name">Viacheslav</string>
+    <string name="about_creator_desc">Original game concept, rules &amp; vision</string>
+    <string name="about_programmer_role">Programmer &amp; Developer</string>
+    <string name="about_programmer_name">Oleksandr</string>
+    <string name="about_programmer_desc">Android implementation, gameplay &amp; UI</string>
+
+    <!-- Help Dialog -->
+    <string name="help_title">How to Play &amp; Rules</string>
+    <string name="help_goal_title">Goal</string>
+    <string name="help_goal_body">Mice race from Start (0) to the Winning Score. Each round, either one random mouse moves +1, all mice move +1, or all step back -1.</string>
+    <string name="help_win_modes_title">Win Modes</string>
+    <string name="help_win_modes_body">• WIN 1: Ends as soon as the 1st mouse reaches the finish line (or all mice are eliminated).\n• WIN ALL: Continues until every surviving mouse crosses the finish line.</string>
+    <string name="help_laser_modes_title">Cat Laser Modes</string>
+    <string name="help_laser_modes_body">• Off: No laser attacks.\n• &lt;&lt; (Refresh): Sends hit mice back to 0.\n• Kill: Eliminates hit mice from the race.\n• Key &amp; Cage: Grab a Key (🔑) to survive one laser hit (resets to 0). Without a key, the mouse is caged!\nTip: Watch the cat warning before the laser flashes upward across all mouse rows.</string>
+    <string name="help_options_title">Cat &amp; Track Options</string>
+    <string name="help_options_body">• Fast Cat: Laser speeds up further along the track.\n• Sneaky: Hides the target column (❓) until strike.\n• Dual Cat: Adds a second patrolling cat.\n• Cheese (🧀): Grants a +2 step boost.\n• Trap (🪤): Stuns a mouse for 1 turn.</string>
+    <string name="help_betting_title">Predictions &amp; Betting</string>
+    <string name="help_betting_body">Tap players in the menu to predict finish order (#1, #2…) and pick your Bet Stake &amp; Bet Odds (Any Match 2x, Winner 3x, Exact Order 5x). Match results are saved in Score &amp; Match History.</string>
+    <string name="help_tip_title">Pre-Race Tip</string>
+    <string name="help_tip_body">Tap any mouse name on the scoreboard before pressing START to customize it.</string>
 </resources>
